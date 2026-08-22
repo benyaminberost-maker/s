@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexora — Modern Browser Experience</title>
+
+    <meta
+        name="description"
+        content="Nexora is a modern, customizable and powerful browser experience for Android, Windows, iOS and Web."
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #07090f;
+            --bg2: #0d111c;
+            --card: rgba(255,255,255,.055);
+            --border: rgba(255,255,255,.11);
+            --text: #ffffff;
+            --muted: #aeb6c8;
+            --accent: #6c7cff;
+            --accent2: #9b5cff;
+            --shadow: 0 20px 70px rgba(0,0,0,.35);
+        }
+
+        body.light {
+            --bg: #f5f7fb;
+            --bg2: #ffffff;
+            --card: rgba(0,0,0,.035);
+            --border: rgba(0,0,0,.1);
+            --text: #10131a;
+            --muted: #606a7c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 50% -20%,
+                    rgba(108,124,255,.25),
+                    transparent 45%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* Background effects */
+
+        .orb {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .15;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb.one {
+            background: #6c7cff;
+            top: 5%;
+            left: -150px;
+        }
+
+        .orb.two {
+            background: #9b5cff;
+            top: 50%;
+            right: -180px;
+        }
+
+        /* Navigation */
+
+        nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(1100px, calc(100% - 28px));
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 16px;
+
+            background: rgba(15,18,28,.7);
+            backdrop-filter: blur(20px);
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            box-shadow: var(--shadow);
+
+            z-index: 100;
+        }
+
+        body.light nav {
+            background: rgba(255,255,255,.75);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            box-shadow:
+                0 0 25px rgba(108,124,255,.45);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .theme-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+
+        .hero {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+
+            min-height: 850px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding-top: 100px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 999px;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+
+            color: var(--muted);
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        .badge span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4cff9b;
+            box-shadow: 0 0 12px #4cff9b;
+        }
+
+        h1 {
+            font-size: clamp(52px, 9vw, 100px);
+            line-height: .95;
+            letter-spacing: -5px;
+
+            max-width: 950px;
+        }
+
+        .gradient {
+            background:
+                linear-gradient(
+                    110deg,
+                    #ffffff,
+                    #8d9aff,
+                    #c38aff
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.light .gradient {
+            background:
+                linear-gradient(
+                    110deg,
+                    #111827,
+                    #5865e8,
+                    #8a4bdc
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin-top: 30px;
+
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 14px 22px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--border);
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            color: white;
+
+            border: none;
+
+            box-shadow:
+                0 12px 35px rgba(108,124,255,.3);
+        }
+
+        .secondary {
+            background: var(--card);
+        }
+
+        /* Browser preview */
+
+        .preview {
+            width: min(900px, 100%);
+            margin-top: 70px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            background: rgba(255,255,255,.04);
+
+            box-shadow:
+                0 40px 100px rgba(0,0,0,.45);
+        }
+
+        .preview-top {
+            height: 50px;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 0 16px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.2);
+        }
+
+        .address {
+            flex: 1;
+
+            height: 30px;
+
+            margin-left: 10px;
+
+            border-radius: 9px;
+
+            background: rgba(255,255,255,.06);
+            border: 1px solid var(--border);
+        }
+
+        .preview-body {
+            min-height: 280px;
+
+            display: grid;
+            place-items: center;
+
+            padding: 50px;
+        }
+
+        .preview-logo {
+            font-size: 65px;
+            font-weight: 900;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6c7cff,
+                    #b15cff
+                );
+
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Sections */
+
+        section {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            padding: 110px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            letter-spacing: -2px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        /* Features */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            padding: 28px;
+
+            border-radius: 20px;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+
+            transition: .3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+
+            border-color: rgba(108,124,255,.45);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.2);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Downloads */
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .download-card {
+            padding: 30px;
+
+            border-radius: 22px;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+
+            text-align: center;
+        }
+
+        .download-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .download-card p {
+            color: var(--muted);
+            margin: 10px 0 22px;
+        }
+
+        .download-card .btn {
+            width: 100%;
+        }
+
+        /* FAQ */
+
+        .faq {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        details {
+            padding: 20px;
+
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            background: var(--card);
+
+            margin-bottom: 12px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+
+        footer {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+
+            padding: 35px 0;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 750px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 750px;
+            }
+
+            h1 {
+                letter-spacing: -3px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features,
+            .downloads {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-body {
+                min-height: 220px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<!-- Navigation -->
+
+<nav>
+
+    <a class="brand" href="#">
+        <div class="brand-logo">N</div>
+        Nexora
+    </a>
+
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#faq">FAQ</a>
+    </div>
+
+    <button
+        class="theme-btn"
+        id="themeButton"
+        aria-label="Change theme"
+    >
+        ☾
+    </button>
+
+</nav>
+
+
+<!-- Hero -->
+
+<main>
+
+<section class="hero">
+
+    <div class="badge">
+        <span></span>
+        Nexora is ready
+    </div>
+
+    <h1>
+        Browse beyond
+        <span class="gradient">limits.</span>
+    </h1>
+
+    <p>
+        Nexora is a modern browser experience designed to be
+        fast, customizable, beautiful and comfortable across
+        desktop, mobile and web.
+    </p>
+
+    <div class="buttons">
+
+        <!-- WEB LINK -->
+        <a
+            class="btn primary"
+            href="https://benyaminberost-maker.github.io/Berost-Nexora/"
+            target="_blank"
+        >
+            Open Nexora Web
+        </a>
+
+        <a
+            class="btn secondary"
+            href="#downloads"
+        >
+            Download Nexora
+        </a>
+
+    </div>
+
+
+    <div class="preview">
+
+        <div class="preview-top">
+
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+
+            <div class="address"></div>
+
+        </div>
+
+        <div class="preview-body">
+
+            <div class="preview-logo">
+                NEXORA
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Features -->
+
+<section id="features">
+
+    <div class="section-title">
+
+        <h2>Why Nexora?</h2>
+
+        <p>
+            Built for people who want more from their browser.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <article class="feature">
+
+            <div class="feature-icon">⚡</div>
+
+            <h3>Fast & Smooth</h3>
+
+            <p>
+                A modern interface designed to feel fast,
+                responsive and comfortable on both powerful
+                computers and mobile devices.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-icon">🎨</div>
+
+            <h3>Fully Customizable</h3>
+
+            <p>
+                Customize the appearance, layout, themes,
+                colors and many parts of your Nexora experience.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-icon">🌙</div>
+
+            <h3>Light & Dark Mode</h3>
+
+            <p>
+                Choose a clean light interface or a comfortable
+                dark experience whenever you want.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-icon">🎮</div>
+
+            <h3>Gaming Mode</h3>
+
+            <p>
+                A special visual experience designed for users
+                who love powerful gaming-style interfaces.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-icon">🎤</div>
+
+            <h3>Voice Search</h3>
+
+            <p>
+                Search the web using your voice with a modern
+                and convenient search experience.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-icon">🌍</div>
+
+            <h3>Multi-language</h3>
+
+            <p>
+                Nexora is designed with international users in
+                mind and supports a wide range of languages.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- Downloads -->
+
+<section id="downloads">
+
+    <div class="section-title">
+
+        <h2>Download Nexora</h2>
+
+        <p>
+            Choose your platform.
+        </p>
+
+    </div>
+
+
+    <div class="downloads">
+
+
+        <!-- ANDROID -->
+
+        <article class="download-card">
+
+            <div class="download-icon">🤖</div>
+
+            <h3>Android</h3>
+
+            <p>
+                Get Nexora for Android devices.
+            </p>
+
+            <!-- CHANGE THIS LINK -->
+            <a
+                class="btn primary"
+                href="https://www.mediafire.com/file/fo0062akj6702ed/my_browser_v1.1.1_1787407395084.apk/file"
+                target="_blank"
+            >
+                Download for Android
+            </a>
+
+        </article>
+
+
+        <!-- WINDOWS -->
+
+        <article class="download-card">
+
+            <div class="download-icon">🪟</div>
+
+            <h3>Windows</h3>
+
+            <p>
+                Get Nexora for Windows computers.
+            </p>
+
+            <!-- CHANGE THIS LINK -->
+            <a
+                class="btn primary"
+                href="https://www.mediafire.com/file/pev7zlbgdw61h5h/berost+nexora.dhc/file"
+                target="_blank"
+            >
+                Download for Windows
+            </a>
+
+        </article>
+
+
+        <!-- IOS -->
+
+        <article class="download-card">
+
+            <div class="download-icon"></div>
+
+            <h3>iOS</h3>
+
+            <p>
+                Get Nexora for iPhone and iPad.
+            </p>
+
+            <!-- CHANGE THIS LINK -->
+            <a
+                class="btn primary"
+                href="https://benyaminberost-maker.github.io/Berost-Nexora/"
+                target="_blank"
+            >
+                Download for iOS
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section id="faq">
+
+    <div class="section-title">
+
+        <h2>FAQ</h2>
+
+        <p>
+            Frequently asked questions about Nexora.
+        </p>
+
+    </div>
+
+
+    <div class="faq">
+
+        <details>
+
+            <summary>
+                What is Nexora?
+            </summary>
+
+            <p>
+                Nexora is a modern browser project focused on
+                customization, performance and a flexible user
+                experience.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Does Nexora work on mobile?
+            </summary>
+
+            <p>
+                Yes. The interface is designed to adapt to
+                phones, tablets and desktop screens.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Which platforms are supported?
+            </summary>
+
+            <p>
+                Android, Windows, iOS and the Nexora Web version.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Can I customize Nexora?
+            </summary>
+
+            <p>
+                Yes. Nexora is designed around customization,
+                including themes, appearance and interface
+                preferences.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- Footer -->
+
+<footer>
+
+    <div>
+        © 2026 Nexora
+    </div>
+
+    <div>
+        Modern. Customizable. Yours.
+    </div>
+
+</footer>
+
+
+<script>
+
+const themeButton =
+    document.getElementById("themeButton");
+
+const savedTheme =
+    localStorage.getItem("nexora-site-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeButton.textContent = "☀";
+}
+
+themeButton.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    const light =
+        document.body.classList.contains("light");
+
+    localStorage.setItem(
+        "nexora-site-theme",
+        light ? "light" : "dark"
+    );
+
+    themeButton.textContent =
+        light ? "☀" : "☾";
+
+});
+
+</script>
+
+</body>
+</html>
